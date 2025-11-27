@@ -1,0 +1,41 @@
+<?php
+// Database connection
+$servername = "localhost";
+$username = "root"; // your DB username
+$password = "";     // your DB password
+$dbname = "portfolio_db";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+$sql = "SELECT * FROM projects";
+$result = $conn->query($sql);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Projects</title>
+</head>
+<body>
+    <h1>My Projects</h1>
+    <ul>
+        <?php
+        if ($result->num_rows > 0) {
+            while($row = $result->fetch_assoc()) {
+                echo "<li>";
+                echo "<strong>" . $row['title'] . "</strong>: " . $row['description'];
+                echo " - <a href='" . $row['link'] . "' target='_blank'>View</a>";
+                echo "</li>";
+            }
+        } else {
+            echo "<li>No projects found</li>";
+        }
+        $conn->close();
+        ?>
+    </ul>
+</body>
+</html>
